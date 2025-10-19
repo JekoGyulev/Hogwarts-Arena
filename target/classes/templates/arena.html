@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Arena</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Inter:wght@400;600;800&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/home.css"> <!-- reuse base style -->
+    <link rel="stylesheet" href="/css/arena.css"> <!-- arena overrides -->
+</head>
+<body>
+
+<th:block th:insert="~{/fragments/index-fragments :: corner-veil}"></th:block>
+<th:block th:insert="~{/fragments/index-fragments :: particles}"></th:block>
+<div class="auth-blur"></div>
+<main class="arena-shell">
+
+    <h1 class="arena-title">Hogwarts Arena</h1>
+
+    <div class="back-actions">
+        <!-- TODO: use the correct url here that brings the user to home page  -->
+        <a th:href="@{/home}" class="btn btn-secondary">Back to Home</a>
+    </div>
+
+    <!-- Gryffindor -->
+    <section class="section panel">
+        <header class="section-head">
+            <h3>Gryffindor</h3>
+            <!--   TODO: Number of wizards in this house    -->
+            <span class="count-badge house-gryffindor" th:text="${wizardsGryffindor.size()}"></span>
+        </header>
+        <div class="cards wiz-cards">
+        <!-- TODO: loop through every wizard in this house -->
+            <article th:unless="${wizardsGryffindor.isEmpty()}" class="spell-card wiz-card" th:each="wizardG : ${wizardsGryffindor}">
+                <div class="media">
+                    <!-- TODO: wizard's avatar url -->
+                    <img th:src="${wizardG.avatarUrl}">
+                    <div class="pills">
+                        <!-- TODO: wizard's alignment (if) -->
+                        <span th:if="${wizardG.alignment.name() == 'LIGHT'}" class="pill pill-align-light">Light</span>
+                        <span th:if="${wizardG.alignment.name() == 'DARK'}" class="pill pill-align-dark">Dark</span>
+                    </div>
+                </div>
+                <div class="body">
+                    <h4 class="spell-name" th:text="${wizardG.username}"></h4> <!-- TODO: wizard's username -->
+                    <div class="meta">
+                        <!-- TODO: wizard's spell count -->
+                        <span class="meta-item">Spells <strong th:text="${wizardG.getSpells().size()}"></strong></span>
+                        <!-- TODO: wizard's spells power sum (sum the power of every spell this user has learned) -->
+                        <span class="meta-item">Power <strong>312</strong></span>
+                    </div>
+                </div>
+            </article>
+        <!-- TODO: Display this when there are no wizards in this house -->
+        <p class="empty muted" th:if="${wizardsGryffindor.isEmpty()}">No students yet.</p>
+        </div>
+    </section>
+
+    <!-- Slytherin -->
+    <section class="section panel">
+        <header class="section-head">
+            <h3>Slytherin</h3>
+            <!--   TODO: Number of wizards in this house   -->
+            <span class="count-badge house-slytherin" th:text="${wizardsSlytherin.size()}"></span>
+        </header>
+        <div class="cards wiz-cards">
+            <!-- TODO: loop through every wizard in this house -->
+            <article th:unless="${wizardsSlytherin.isEmpty()}" th:each="wizardS : ${wizardsSlytherin}"   class="spell-card wiz-card">
+                <div class="media">
+                    <!-- TODO: wizard's avatar url -->
+                    <img th:src="${wizardS.avatarUrl}">
+                    <div class="pills">
+                        <!-- TODO: wizard's alignment (if) -->
+                        <span th:if="${wizardS.alignment.name() == 'LIGHT'}" class="pill pill-align-light">Light</span>
+                        <span th:if="${wizardS.alignment.name() == 'DARK'}" class="pill pill-align-dark">Dark</span>
+                    </div>
+                </div>
+                <div class="body">
+                    <h4 class="spell-name" th:text="${wizardS.username}"></h4> <!-- TODO: wizard's username -->
+                    <div class="meta">
+                        <!-- TODO: wizard's spell count -->
+                        <span class="meta-item">Spells <strong th:text="${wizardS.getSpells().size()}"></strong></span>
+                        <!-- TODO: wizard's spells power sum (sum the power of every spell this user has learned) -->
+                        <span class="meta-item">Power <strong>312</strong></span>
+                    </div>
+                </div>
+            </article>
+            <!-- TODO: Display this when there are no wizards in this house -->
+            <p th:if="${wizardsSlytherin.isEmpty()}" class="empty muted">No students yet.</p>
+        </div>
+    </section>
+
+    <!-- Ravenclaw -->
+    <section class="section panel">
+        <header class="section-head">
+            <h3>Ravenclaw</h3>
+            <!--   TODO: Number of wizards in this house   -->
+            <span class="count-badge house-ravenclaw" th:text="${wizardsRavenclaw.size()}"></span>
+        </header>
+        <div class="cards wiz-cards">
+            <!-- TODO: loop through every wizard in this house -->
+            <article th:unless="${wizardsRavenclaw.isEmpty()}" th:each="wizardR : ${wizardsRavenclaw}"    class="spell-card wiz-card">
+                <div class="media">
+                    <!-- TODO: wizard's avatar url -->
+                    <img th:src="${wizardR.avatarUrl}">
+                    <div class="pills">
+                        <!-- TODO: wizard's alignment (if) -->
+                        <span th:if="${wizardR.alignment.name() == 'LIGHT'}" class="pill pill-align-light">Light</span>
+                        <span th:if="${wizardR.alignment.name() == 'DARK'}" class="pill pill-align-dark">Dark</span>
+                    </div>
+                </div>
+                <div class="body">
+                    <h4 class="spell-name" th:text="${wizardR.username}"></h4> <!-- TODO: wizard's username -->
+                    <div class="meta">
+                        <!-- TODO: wizard's spell count -->
+                        <span class="meta-item">Spells <strong th:text="${wizardR.getSpells().size()}"></strong></span>
+                        <!-- TODO: wizard's spells power sum (sum the power of every spell this user has learned) -->
+                        <span class="meta-item">Power <strong>312</strong></span>
+                    </div>
+                </div>
+            </article>
+            <!-- TODO: Display this when there are no wizards in this house -->
+            <p class="empty muted" th:if="${wizardsRavenclaw.isEmpty()}">No students yet.</p>
+        </div>
+    </section>
+
+    <!-- Hufflepuff -->
+    <section class="section panel">
+        <header class="section-head">
+            <h3>Hufflepuff</h3>
+            <!--   TODO: Number of wizards in this house    -->
+            <span class="count-badge house-hufflepuff" th:text="${wizardsHufflepuff.size()}"></span>
+        </header>
+        <div class="cards wiz-cards">
+            <!-- TODO: loop through every wizard in this house -->
+            <article th:unless="${wizardsHufflepuff.isEmpty()}" th:each="wizardH: ${wizardsHufflepuff}"  class="spell-card wiz-card">
+                <div class="media">
+                    <!-- TODO: wizard's avatar url -->
+                    <img th:src="${wizardH.avatarUrl}">
+                    <div class="pills">
+                        <!-- TODO: wizard's alignment (if) -->
+                        <span th:if="${wizardH.alignment.name() == 'LIGHT'}" class="pill pill-align-light">Light</span>
+                        <span th:if="${wizardH.alignment.name() == 'DARK'}" class="pill pill-align-dark">Dark</span>
+                    </div>
+                </div>
+                <div class="body">
+                    <h4 class="spell-name" th:text="${wizardH.username}"></h4> <!-- TODO: wizard's username -->
+                    <div class="meta">
+                        <!-- TODO: wizard's spell count -->
+                        <span class="meta-item">Spells <strong th:text="${wizardH.getSpells().size()}"></strong></span>
+                        <!-- TODO: wizard's spells power sum (sum the power of every spell this user has learned) -->
+                        <span class="meta-item">Power <strong>312</strong></span>
+                    </div>
+                </div>
+            </article>
+            <!-- TODO: Display this when there are no wizards in this house -->
+            <p th:if="${wizardsHufflepuff.isEmpty()}" class="empty muted">No students yet.</p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

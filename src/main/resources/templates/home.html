@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Inter:wght@400;600;800&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+
+<th:block th:insert="~{/fragments/index-fragments :: corner-veil}"></th:block>
+<th:block th:insert="~{/fragments/index-fragments :: particles}"></th:block>
+<div class="auth-blur"></div>
+
+<div class="home-shell">
+
+    <aside class="sidebar panel" role="complementary">
+        <div class="profile-head">
+            <img class="avatar" th:src="${wizard.avatarUrl}"> <!-- TODO: use wizard.avatarUrl -->
+            <h2 class="username" th:text="${wizard.username}"></h2> <!-- TODO: use wizard.username -->
+            <div class="badges">
+                <!-- TODO: display wizard's house (if) -->
+                <span th:if="${wizard.house.name() == 'GRYFFINDOR' }" th:text="${wizard.house.displayName}" class="badge house house-gryffindor"></span>
+                <span th:if="${wizard.house.name() == 'SLYTHERIN'}" th:text="${wizard.house.displayName}" class="badge house house-slytherin"></span>
+                <span th:if="${wizard.house.name() == 'RAVENCLAW'}" th:text="${wizard.house.displayName}" class="badge house house-ravenclaw"></span>
+                <span th:if="${wizard.house.name() == 'HUFFLEPUFF'}" th:text="${wizard.house.displayName}" class="badge house house-hufflepuff"></span>
+
+                <!-- TODO: display wizard's alignment (if) -->
+                <span th:if="${wizard.alignment.name() == 'LIGHT'}" th:text="${wizard.alignment.displayName} + ' Wizard'" class="pill pill-align-light"></span>
+                <span th:if="${wizard.alignment.name() == 'DARK'}" th:text="${wizard.alignment.displayName} + ' Wizard'"  class="pill pill-align-dark"></span>
+            </div>
+
+            <!-- TODO: display "Member since {wizard.createdOn}" -->
+            <p class="muted created" th:text="'Member since ' + ${#temporals.format(wizard.createdOn, 'yyyy-MM-dd')}"></p>
+        </div>
+
+        <!--   This DIV contains static info, please don't change it!  -->
+        <div class="note">
+            <p class="note-title">Professor’s Note</p>
+            <p class="note-text">“Power without discipline is mere chaos.”</p>
+        </div>
+
+        <!-- TODO: use correct urls for Wizard Profile, Arena and Logout -->
+        <div class="sidebar-ctas">
+            <a th:href="@{/wizards/profile}" class="btn btn-primary full">Wizard Profile</a>
+            <a th:href="@{/arena}" class="btn btn-primary full">Arena</a>
+            <a th:href="@{/logout}" class="btn btn-secondary full">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <!-- ===== LEARNED SPELLS ===== -->
+        <section class="section panel">
+            <header class="section-head">
+                <h3>Learned Spells</h3>
+                <!-- TODO: bind learned spells count -->
+                <span th:text="${learnedSpells.size()}" class="count-badge"></span>
+            </header>
+            <div class="cards">
+                <!-- TODO: loop through every learned spell of the wizard -->
+                <article class="spell-card learned" th:each="learnedSpell : ${learnedSpells}">
+                    <div class="media">
+                        <!-- TODO: spell's image -->
+                        <img th:src="${learnedSpell.image}">
+                        <div class="pills">
+                            <!-- TODO: spell's category with capital first letter only -->
+                            <span th:text="${learnedSpell.category.displayName}" class="pill pill-cat"></span>
+                            <!-- TODO: spell's alignment (if) -->
+                            <span th:if="${learnedSpell.alignment.name() == 'LIGHT'}" class="pill pill-align pill-align-light">Light</span>
+                            <span th:if="${learnedSpell.alignment.name() == 'NEUTRAL'}" class="pill pill-align pill-align-neutral">Neutral</span>
+                            <span th:if="${learnedSpell.alignment.name() == 'DARK'}" class="pill pill-align pill-align-dark">Dark</span>
+                        </div>
+                    </div>
+                    <div class="body">
+                        <!-- TODO: spell's name -->
+                        <h4 class="spell-name" th:text="${learnedSpell.name}"></h4>
+                        <div class="meta">
+                            <!-- TODO: spell's power -->
+                            <span class="meta-item">Power <strong th:text="${learnedSpell.power}"></strong></span>
+                            <!-- TODO: spell's createdOn date -->
+                            <span class="meta-item">Learned <strong th:text="${#temporals.format(learnedSpell.createdOn, 'yyyy-MM-dd')}"></strong></span>
+                        </div>
+                        <!-- TODO: spell's description -->
+                        <p class="desc" th:text="${learnedSpell.description}"></p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== OTHER SPELLS ===== -->
+        <section class="section panel">
+            <header class="section-head">
+                <h3>Other Spells</h3>
+            </header>
+            <div class="cards">
+                <!-- TODO: loop through every spell the wizard can learn -->
+                <article class="spell-card eligible" th:each="availableSpell : ${availableSpells}">
+                    <div class="media">
+                        <!-- TODO: spell's image -->
+                        <img th:src="${availableSpell.image}">
+                        <div class="pills">
+                            <!-- TODO: spell's category with capital first letter only -->
+                            <span th:text="${#strings.capitalize(availableSpell.category.toLowerCase())}" class="pill pill-cat">Offense</span>
+                            <!-- TODO: spell's alignment (if) -->
+                            <span th:if="${availableSpell.alignment == 'DARK'}" class="pill pill-align pill-align-dark">Dark</span>
+                            <span th:if="${availableSpell.alignment == 'LIGHT'}" class="pill pill-align pill-align-light">Light</span>
+                            <span th:if="${availableSpell.alignment == 'NEUTRAL'}" class="pill pill-align pill-align-neutral">Neutral</span>
+                        </div>
+                        <!-- TODO: show the div below ONLY IF wizard is Light and spell is Dark!!! -->
+                        <div class="consequence" th:if="${wizard.alignment.name() == 'LIGHT' and availableSpell.alignment == 'DARK'}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-exclamation-triangle-fill" viewBox="0 0 16 16"><path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5m.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg>
+                        </div>
+                    </div>
+                    <div class="body">
+                        <!-- TODO: spell's name -->
+                        <h4 class="spell-name" th:text="${availableSpell.name}"></h4>
+                        <div class="meta">
+                            <!-- TODO: spell's power -->
+                            <span class="meta-item">Power <strong th:text="${availableSpell.power}"></strong></span>
+                        </div>
+                        <!-- TODO: spell's description -->
+                        <p class="desc" th:text="${availableSpell.description}"></p>
+                        <!-- TODO: Send POST request to learn this spell -->
+                        <form class="learn-form" th:method="post" th:action="@{/spells(spell-code=${availableSpell.code})}">
+                            <button type="submit" class="btn btn-secondary full">Learn</button>
+                        </form>
+                    </div>
+                </article>
+
+                <!-- TODO: loop through every locked spell the wizard cannot learn yet -->
+                <article class="spell-card locked" th:each="lockedSpell : ${lockedSpells}">
+                    <div class="media">
+                        <!-- TODO: spell's image -->
+                        <img th:src="${lockedSpell.image}">
+                        <div class="pills">
+                            <!-- TODO: spell's category with capital first letter only -->
+                            <span th:text="${#strings.capitalize(lockedSpell.category.toLowerCase())}" class="pill pill-cat"></span>
+                            <!-- TODO: spell's alignment (if) -->
+                            <span th:if="${lockedSpell.alignment == 'DARK'}" class="pill pill-align pill-align-dark">Dark</span>
+                            <span th:if="${lockedSpell.alignment == 'LIGHT'}" class="pill pill-align pill-align-light">Light</span>
+                            <span th:if="${lockedSpell.alignment == 'NEUTRAL'}" class="pill pill-align pill-align-neutral">Neutral</span>
+                        </div>
+                        <div class="ribbon">LOCKED</div>
+                        <!-- TODO: show the div below ONLY IF wizard is Light and spell is Dark!!! -->
+                        <div class="consequence" th:if="${wizard.alignment.name() == 'LIGHT' and lockedSpell.alignment == 'DARK'}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-exclamation-triangle-fill" viewBox="0 0 16 16"><path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5m.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg>
+                        </div>
+                    </div>
+                    <div class="body">
+                        <!-- TODO: spell's name -->
+                        <h4 class="spell-name" th:text="${lockedSpell.name}">Imperio</h4>
+                        <div class="meta">
+                            <!-- TODO: spell's power -->
+                            <span class="meta-item">Power <strong th:text="${lockedSpell.power}"></strong></span>
+                            <!-- TODO: required number of spells (minLearned) -->
+                            <span class="meta-item notyet">Requires <strong th:text="${lockedSpell.minLearned}"></strong> learned</span>
+                        </div>
+                        <!-- TODO: spell's description -->
+                        <p class="desc" th:text="${lockedSpell.description}"></p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
